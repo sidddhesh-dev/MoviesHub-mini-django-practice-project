@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+</head>
+<body>
+    {% if query %}
+        <h2>Results for "{{ query }}"</h2>
+    {% endif %}
+
+    <div>
+        {% for movie in page_obj %}
+            <div>
+                <img src="{{ movie.img }}" width="150">
+                <h3>{{ movie.name }}</h3>
+                <p>⭐{{ movie.imdb }} imdb</p>
+            </div>
+
+        {% empty %}
+            <p>No movies found for "{{ query }}"</p>
+        {% endfor %}
+
+        <div>
+
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&movie={{ query }}">Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&movie={{ query }}">Next</a>
+        {% endif %}
+
+    </div>
+    
+</body>
+</html>

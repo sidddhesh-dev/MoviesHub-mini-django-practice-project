@@ -1,0 +1,77 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Body */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Heading */
+h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Form Container */
+form {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Inputs */
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Input Focus */
+form input:focus {
+    outline: 2px solid #2563eb;
+}
+
+/* Button */
+form button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}
+
+/* Register Link */
+.register_btn {
+    margin-top: 15px;
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.register_btn:hover {
+    text-decoration: underline;
+}

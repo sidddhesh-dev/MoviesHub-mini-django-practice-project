@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+</head>
+<body>
+    <form method="GET" class="search_form" action="{% url 'search' %}">
+        {% csrf_token %}
+        <input type="text" name="movie" placeholder="Search movies" value="{{ query }}" class="search_inp">
+        <button type="submit" class="search_btn">Search</button>
+    </form>
+
+    <!-- 🎬 Movies -->
+    <div class="movie-container">
+        {% for movie in page_obj %}
+            <div class="movie-card">
+                <img src="{{ movie.img }}" alt="movie">
+                <h3>{{ movie.name }}</h3>
+                <h5>{{ movies.gener }}</h5>
+                <h4>⭐ {{ movie.imdb }} imdb</h4>
+                <a href="{% url 'show_movie' movie.id %}" class="movie_btn" ><button>See Movie</button></a>
+            </div>
+        {% empty %}
+            <p>No movies found</p>
+        {% endfor %}
+    </div>
+
+    <!-- 📄 Pagination -->
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1&movie={{ query }}">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}&movie={{ query }}">Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&movie={{ query }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}&movie={{ query }}">Last</a>
+        {% endif %}
+    </div>
+    
+</body>
+</html>

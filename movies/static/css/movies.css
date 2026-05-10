@@ -1,0 +1,140 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body */
+body {
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+}
+
+/* 🔍 Search */
+.search_form {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search_inp {
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+.search_btn {
+    padding: 10px 15px;
+    background: #2563eb;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.search_btn:hover {
+    background: #1d4ed8;
+}
+
+/* 🎬 Grid Layout */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* 🎞 Movie Card */
+.movie-card {
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+/* Image */
+.movie-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Title */
+.movie-card h3 {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Rating */
+.movie-card h4 {
+    margin-top: 5px;
+    color: #facc15;
+}
+
+/* 📄 Pagination */
+.pagination {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.pagination a {
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.pagination a:hover {
+    background: #1d4ed8;
+}
+
+.pagination span {
+    margin: 0 10px;
+}
+
+/* Movie Button Link */
+.movie_btn{
+    display:block;
+    width:100%;
+    text-decoration:none;
+    margin-top:14px;
+}
+
+/* Button */
+.movie_btn button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 4px 14px rgba(37,99,235,0.35);
+}
+
+/* Hover */
+.movie_btn button:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+    box-shadow:0 8px 20px rgba(37,99,235,0.45);
+}
+
+/* Click */
+.movie_btn button:active{
+    transform:scale(0.97);
+}

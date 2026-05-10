@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/movie_view.css' %}">
+    <title>Document</title>
+</head>
+<body>
+     <main class="movie_container">
+        <div class="movie_image_section">
+
+            <img src="{{ movie.img }}" alt="{{ movie.name }}">
+
+        </div>
+
+        <div class="movie_content">
+            <span class="movie_category">
+                Movie Gener : {{ movie.gener }}
+            </span>
+            
+            <h1>
+                {{ movie.name }}
+            </h1>
+
+            <div class="movie_rating">
+
+                ⭐ {{ movie.imdb }} imdb
+
+            </div>
+
+            <p class="movie_description">
+                {{ movie.description }}
+            </p>
+            <!-- Action Buttons -->
+            <div class="movie_actions">
+                <a href="#" class="watch_btn">
+                    Watch Now
+                </a>
+
+                <a href="{% url 'movie_list' %}" class="back_btn">Back</a>
+            </div>
+        </div>
+    </main>
+
+    
+</body>
+</html>

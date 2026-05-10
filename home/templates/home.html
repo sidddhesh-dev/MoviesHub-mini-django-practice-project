@@ -1,0 +1,65 @@
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoviesHub</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+    <!-- 🔝 Navbar -->
+    <nav>
+        <h2>🎬 MoviesHub</h2>
+
+        <div>
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- 🎯 Hero Section -->
+    <section>
+        <h1>Discover Movies</h1>
+        <p>Search, explore and find your favorite movies easily</p>
+
+        <div>
+            <a href="{% url 'movie_list' %}">Browse Movies</a>
+            <a href="{% url 'search' %}">Search Movies</a>
+        </div>
+    </section>
+
+    <!-- 🎬 Feature Section -->
+    <section>
+
+        <div>
+            <h3>🔍 Search Movies</h3>
+            <p>Find movies by name, genre or description</p>
+        </div>
+
+        <div>
+            <h3>📄 Pagination</h3>
+            <p>Browse movies page by page smoothly</p>
+        </div>
+
+        <div>
+            <h3>⭐ Ratings</h3>
+            <p>Check IMDB ratings for each movie</p>
+        </div>
+
+    </section>
+
+    <!-- 📌 Footer -->
+    <footer>
+        <p>© 2026 MoviesHub | Built with Django</p>
+    </footer>
+
+</body>
+</html>
